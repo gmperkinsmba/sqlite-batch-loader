@@ -14,3 +14,7 @@ DuckDB owns destination rows and a sink-side delivery receipt in one transaction
 
 ## Limits
 This build supports only the local DuckDB adapter. Revision labels are compared as strings and must sort in the same order as source revisions. Staging retention, cloud adapters, distributed workers, and production-scale throughput are not implemented.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.

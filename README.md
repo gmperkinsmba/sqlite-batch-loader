@@ -19,7 +19,7 @@ python3.12 -m venv .desktop-venv
 
 The install step puts `SQLite Batch Loader.app` in `~/Applications`. Open it in Finder. Close its window or choose **Quit** to stop its local server. The app bundle includes Python. Its runtime data stays in `~/.local/share/bd3` unless you set `BD3_RUNTIME` before launch. Remove the app by moving it from `~/Applications` to Trash; this leaves runtime data in place.
 
-The bundle uses ad-hoc signing. It has no Developer ID signature and is not notarized. macOS may ask you to approve opening it. The native app builds on macOS only.
+The bundle uses ad-hoc signing by default. It has no Developer ID signature and is not notarized. macOS may ask you to approve opening it. The native app builds on macOS only.
 
 To work on the native shell, activate `.desktop-venv` and run `.desktop-venv/bin/python desktop.py`.
 
@@ -86,3 +86,7 @@ The runtime folder holds state, batches, snapshots, the canonical database, and 
 ## License
 
 Original code is available under the MIT License. DuckDB is an optional external dependency. See its package metadata and license for its terms.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.bigdaddy-data-delegator`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
